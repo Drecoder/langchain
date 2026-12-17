@@ -1,8 +1,7 @@
 import importlib
 import warnings
+from importlib.metadata import version
 from pathlib import Path
-
-from pydantic import VERSION as PYDANTIC_VERSION
 
 # Attempt to recursively import all modules in langchain
 PKG_ROOT = Path(__file__).parent.parent.parent
@@ -10,7 +9,7 @@ PKG_ROOT = Path(__file__).parent.parent.parent
 # `langchain.mcp` needs the optional `mcp` extra, which requires pydantic 2.12.
 # The pydantic compatibility run pins an older pydantic after resolution, so skip
 # only those modules there, as tests/unit_tests/mcp/conftest.py does for its tests.
-_SKIP_MCP = tuple(int(part) for part in PYDANTIC_VERSION.split(".")[:2]) < (2, 12)
+_SKIP_MCP = tuple(int(part) for part in version("pydantic").split(".")[:2]) < (2, 12)
 
 
 def _skipped(module_name: str) -> bool:
